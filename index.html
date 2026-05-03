@@ -1,0 +1,41 @@
+pat_eGuW823SV4hcmF4LydVjMlCAKfldrOloYb5CZSOsPDeMkHFRGTQV3mSukCx3SAT4
+
+<!DOCTYPE html>
+<html>
+  <body>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; margin: 0; padding: 8px; }
+    </style>
+    <iframe id="coze-web-sdk" src="https://sdk.coze.site"></iframe>
+    <script>
+      const cozeWebSDK = document.getElementById("coze-web-sdk");
+      const COZE_WEB_SDK_ORIGIN = 'https://sdk.coze.site';
+      window.addEventListener('message', (event) => {
+        if (event.origin !== COZE_WEB_SDK_ORIGIN) {
+          return;
+        }
+        const data = event.data;
+        if (data.type === 'IFRAME_READY') {
+          cozeWebSDK.contentWindow.postMessage({
+            type: 'INIT',
+            payload: {
+              token: 'czs_pat_eGuW823SV4hcmF4LydVjMlCAKfldrOloYb5CZSOsPDeMkHFRGTQV3mSukCx3SAT4
+',
+              projectId: '7632159499398692864',
+            }
+          }, COZE_WEB_SDK_ORIGIN);
+        }
+        if (data.type === 'TOKEN_EXPIRED') {
+          cozeWebSDK.contentWindow.postMessage({
+            type: 'UPDATE_TOKEN',
+            payload: {
+              token: 'czs_pat_eGuW823SV4hcmF4LydVjMlCAKfldrOloYb5CZSOsPDeMkHFRGTQV3mSukCx3SAT4
+',
+            }
+          }, COZE_WEB_SDK_ORIGIN);
+        }
+      });
+    </script>
+  </body>
+</html>
